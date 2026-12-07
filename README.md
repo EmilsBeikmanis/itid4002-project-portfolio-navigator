@@ -5,7 +5,7 @@
 Developed as part of the course ITID4002 by Emils, Adrian and Tobias.
 
 ## Status
-<e.g. Under development / First working version / Finished>
+Under development
 
 ## Features
 - <...>
