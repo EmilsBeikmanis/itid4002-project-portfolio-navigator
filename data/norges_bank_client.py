@@ -6,6 +6,10 @@ import requests
 
 POLICY_RATE_URL = "https://data.norges-bank.no/api/data/IR/B.KPRA.SD."
 
+# Used if the API cannot be reached. Update it when Norges Bank changes the rate.
+FALLBACK_RATE = 4.5
+FALLBACK_DATE = "2026-12-08"
+
 
 def _fetch(params: dict) -> list[dict]:
     """Ask Norges Bank for policy rate data and return the rows as dictionaries."""
@@ -26,6 +30,15 @@ def get_policy_rate_history(start_date: str) -> list[tuple[str, float]]:
     """Return a list of (date, rate) from start_date until today."""
     rows = _fetch({"startPeriod": start_date})
     return [(row["TIME_PERIOD"], float(row["OBS_VALUE"])) for row in rows]
+
+def get_policy_rate_with_fallback() -> tuple[str, float, bool]:
+    """Return (date, rate, from_api). If Norges Bank cannot be reached,
+    the stored fallback rate is used and from_api is False."""
+    try:
+        date, rate = get_current_policy_rate()
+        return date, rate, True
+    except (requests.RequestException, KeyError, IndexError, ValueError):
+        return FALLBACK_DATE, FALLBACK_RATE, False
 
 
 if __name__ == "__main__":
