@@ -7,7 +7,7 @@ class MonthlyRecord:
     month: str
     cost: float
     budget: float
-    revenue: float
+    benefit: float  # money saved or earned this month
     progress: float  # percent of the project that is finished
 
     @property
