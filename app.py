@@ -98,12 +98,25 @@ if projects:
     remaining_cost = calc.estimate_to_complete(chosen)
     decision = calc.recommendation(chosen, scenario_return)
 
-    if decision == "Continue":
-        st.success(f"Continue: the remaining benefits are worth {nok(benefits)} today, "
-                   f"which is at least as much as the remaining cost of {nok(remaining_cost)}.")
-    else:
-        st.error(f"Stop: the remaining benefits are only worth {nok(benefits)} today, "
-                 f"which is less than the remaining cost of {nok(remaining_cost)}.")
+    status_col, decision_col = st.columns(2)
+    with status_col:
+        st.subheader("Status")
+        st.caption("How is the project doing right now?")
+        st.markdown(f"### {STATUS_ICONS[calc.status(chosen)]}")
+        st.caption(f"CPI {calc.cost_performance_index(chosen):.2f} and "
+                   f"SPI {calc.schedule_performance_index(chosen):.2f}")
+    with decision_col:
+        st.subheader("Recommendation")
+        st.caption("Is it worth finishing the project?")
+        if decision == "Continue":
+            st.success(f"Continue: the remaining benefits are worth {nok(benefits)} today, "
+                       f"which is at least as much as the remaining cost of {nok(remaining_cost)}.")
+        else:
+            st.error(f"Stop: the remaining benefits are only worth {nok(benefits)} today, "
+                     f"which is less than the remaining cost of {nok(remaining_cost)}.")
+    st.caption("The status and the recommendation answer two different questions. "
+               "A yellow project can still be worth finishing, and a green project can be stopped "
+               "if its benefits are too small.")
 
     col1, col2, col3, col4 = st.columns(4)
     col1.metric("Budget (BAC)", nok(chosen.total_budget))
