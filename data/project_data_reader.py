@@ -41,16 +41,18 @@ def read_portfolio() -> list[Project]:
     projects = []
     with open(DATA_FOLDER / "projects.csv", newline="", encoding="utf-8") as file:
         for row in csv.DictReader(file):
-            project = Project(
-                name=row["name"],
-                total_budget=float(row["total_budget"]),
-                yearly_benefit=float(row["yearly_benefit"]),
-                benefit_years=int(row["benefit_years"]),
-            )
+            name = row.get("name") or "Unnamed project"
             try:
-                project.records = read_records(row["file"])
-            except (OSError, ValueError, KeyError) as error:
-                project.problem = str(error)
+                project = Project(
+                    name=name,
+                    total_budget=float(row["total_budget"]),
+                    yearly_benefit=float(row["yearly_benefit"]),
+                    benefit_years=int(row["benefit_years"]),
+                    records=read_records(row["file"]),
+                )
+            except (OSError, ValueError, KeyError, TypeError) as error:
+                project = Project(name=name, total_budget=0, yearly_benefit=0, benefit_years=0,
+                                  problem=str(error))
             projects.append(project)
     return projects
 
