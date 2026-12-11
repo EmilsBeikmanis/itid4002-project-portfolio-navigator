@@ -91,9 +91,9 @@ def present_value_of_benefits(project: Project, yearly_percent: float) -> float:
 
 
 def recommendation(project: Project, yearly_percent: float) -> str:
-    """Continue if the remaining benefits are worth more than the remaining cost (ETC).
+    """Continue if the remaining benefits are worth at least as much as the remaining cost (ETC).
     Money already spent (AC) is not part of the decision."""
-    if present_value_of_benefits(project, yearly_percent) > estimate_to_complete(project):
+    if present_value_of_benefits(project, yearly_percent) >= estimate_to_complete(project):
         return "Continue"
     return "Stop"
 

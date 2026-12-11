@@ -52,12 +52,10 @@ col2.metric("Required return today", f"{today_return:.2f} %", help="Policy rate 
 col3.metric("Required return in scenario", f"{scenario_return:.2f} %",
             delta=f"{rate_change:+.2f} points" if rate_change else None, delta_color="inverse")
 
-# Read the portfolio and flag projects with missing data (US 5)
+# Read the portfolio. Projects with missing data are marked "Incomplete" (US 1 and US 5)
 portfolio = read_portfolio()
-for project in portfolio:
-    if project.problem:
-        st.error(f"{project.name}: the data could not be read ({project.problem}). The project is left out.")
 projects = calc.sort_by_status([project for project in portfolio if not project.problem])
+incomplete = [project for project in portfolio if project.problem]
 
 # Portfolio overview (US 1, US 2, US 3 and US 5)
 st.header("Portfolio overview")
@@ -74,18 +72,23 @@ for project in projects:
         "Recommendation today": calc.recommendation(project, today_return),
         "Recommendation in scenario": calc.recommendation(project, scenario_return),
     })
+for project in incomplete:
+    rows.append({"Project": project.name, "Status": "⚪ Incomplete",
+                 "Recommendation today": "Incomplete", "Recommendation in scenario": "Incomplete"})
 st.dataframe(pd.DataFrame(rows), hide_index=True, width="stretch")
 st.caption("Green: CPI and SPI are both at least 0.95. Yellow: the lowest is between 0.85 and 0.95. "
            "Red: CPI or SPI is below 0.85.")
+for project in incomplete:
+    st.caption(f"⚪ {project.name} is incomplete: {project.problem}")
 
 # Which projects change because of the interest rate scenario (US 4)
-changed = [row["Project"] for row in rows
-           if row["Recommendation today"] == "Continue" and row["Recommendation in scenario"] == "Stop"]
+changed = [f"{row['Project']} ({row['Recommendation today']} → {row['Recommendation in scenario']})"
+           for row in rows if row["Recommendation today"] != row["Recommendation in scenario"]]
 if changed:
-    st.warning(f"With a change of {rate_change:+.2f} points, these projects change from Continue to Stop: "
+    st.warning(f"With a change of {rate_change:+.2f} points, these projects change recommendation: "
                + ", ".join(changed))
 elif rate_change:
-    st.success("No project changes from Continue to Stop in this scenario.")
+    st.success("No project changes recommendation in this scenario.")
 
 # Details for one project (US 2 and US 3)
 st.header("Project details")
@@ -97,7 +100,7 @@ if projects:
 
     if decision == "Continue":
         st.success(f"Continue: the remaining benefits are worth {nok(benefits)} today, "
-                   f"which is more than the remaining cost of {nok(remaining_cost)}.")
+                   f"which is at least as much as the remaining cost of {nok(remaining_cost)}.")
     else:
         st.error(f"Stop: the remaining benefits are only worth {nok(benefits)} today, "
                  f"which is less than the remaining cost of {nok(remaining_cost)}.")
