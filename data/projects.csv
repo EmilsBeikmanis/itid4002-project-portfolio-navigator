@@ -1,4 +1,4 @@
 name,file,total_budget,yearly_benefit,benefit_years
 ERP migration to the cloud,erp_cloud_migration.csv,1800000,900000,3
-Customer self-service portal,customer_portal.csv,1500000,203000,3
-In-house CRM system,inhouse_crm.csv,1400000,150000,3
+Customer self-service portal,customer_portal.csv,3000000,406000,3
+In-house CRM system,inhouse_crm.csv,1400000,400000,3
