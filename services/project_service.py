@@ -4,6 +4,7 @@ from model.project import Project
 
 GREEN_LIMIT = 0.95
 RED_LIMIT = 0.85
+STATUS_ORDER = {"Red": 0, "Yellow": 1, "Green": 2}  # red projects first
 
 
 # US 5: performance indicators, based on the most recent status report
@@ -45,6 +46,12 @@ def status(project: Project) -> str:
     if lowest < RED_LIMIT:
         return "Red"
     return "Yellow"
+
+
+
+def sort_by_status(projects: list[Project]) -> list[Project]:
+    """Red projects first, then yellow, then green."""
+    return sorted(projects, key=lambda project: STATUS_ORDER[status(project)])
 
 
 # US 3: cost forecast
