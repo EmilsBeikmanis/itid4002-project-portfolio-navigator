@@ -1,10 +1,10 @@
-# <Product name>
+# Product Portofolio Navigator
 
 <One or two sentences: what does the product do, and for whom?>
 
 Developed as part of the course ITID4002 by Emils, Adrian and Tobias.
 
-## Status
+## Status:
 Under development
 
 ## Features
