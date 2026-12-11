@@ -6,7 +6,7 @@ from model.monthly_record import MonthlyRecord
 from model.project import Project
 
 DATA_FOLDER = Path(__file__).parent
-REQUIRED_COLUMNS = {"month", "cost", "budget", "revenue", "progress"}
+REQUIRED_COLUMNS = {"month", "cost", "budget", "benefit", "progress"}
 
 
 def parse_records(reader: csv.DictReader) -> list[MonthlyRecord]:
@@ -21,7 +21,7 @@ def parse_records(reader: csv.DictReader) -> list[MonthlyRecord]:
             month=row["month"],
             cost=float(row["cost"]),
             budget=float(row["budget"]),
-            revenue=float(row["revenue"]),
+            benefit=float(row["benefit"]),
             progress=float(row["progress"]),
         ))
     if not records:
