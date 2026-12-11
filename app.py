@@ -108,9 +108,13 @@ if projects:
     with decision_col:
         st.subheader("Recommendation")
         st.caption("Is it worth finishing the project?")
-        if decision == "Continue":
-            st.success(f"Continue: the remaining benefits are worth {nok(benefits)} today, "
-                       f"which is at least as much as the remaining cost of {nok(remaining_cost)}.")
+        reason = (f"the remaining benefits are worth {nok(benefits)} today, "
+                  f"which is at least as much as the remaining cost of {nok(remaining_cost)}.")
+        if decision == "Continue" and calc.status(chosen) == "Green":
+            st.success(f"Continue: {reason}")
+        elif decision == "Continue":
+            st.warning(f"Continue, but follow up closely: {reason} "
+                       "The project is over budget or behind schedule, so the margin can disappear quickly.")
         else:
             st.error(f"Stop: the remaining benefits are only worth {nok(benefits)} today, "
                      f"which is less than the remaining cost of {nok(remaining_cost)}.")
