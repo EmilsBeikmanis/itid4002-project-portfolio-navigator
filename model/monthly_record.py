@@ -12,5 +12,5 @@ class MonthlyRecord:
 
     @property
     def net(self) -> float:
-        """Revenue minus cost for this month."""
-        return self.revenue - self.cost
+        """Benefit minus cost for this month."""
+        return self.benefit - self.cost

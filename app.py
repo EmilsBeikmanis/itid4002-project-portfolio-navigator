@@ -11,7 +11,7 @@ STATUS_ICONS = {"Green": "🟢 Green", "Yellow": "🟡 Yellow", "Red": "🔴 Red
 
 st.set_page_config(page_title="Project Portfolio Navigator", layout="wide")
 st.title("ITID4002 – Project Portfolio Navigator")
-st.caption("Example portfolio: three new features for a fictional fitness app. All data is synthetic.")
+st.caption("Example portfolio: three IT projects in a fictional Norwegian wholesale company. All data is synthetic.")
 
 
 @st.cache_data(ttl=3600)  # ask Norges Bank at most once per hour
@@ -115,9 +115,9 @@ if projects:
                "Only the remaining cost and the future benefits count.")
 
     monthly = pd.DataFrame(
-        [{"month": r.month, "cost": r.cost, "budget": r.budget, "revenue": r.revenue}
+        [{"month": r.month, "cost": r.cost, "budget": r.budget, "benefit": r.benefit}
          for r in chosen.records]).set_index("month")
-    st.subheader("Cost, budget and revenue per month")
+    st.subheader("Cost, budget and benefit per month")
     st.line_chart(monthly)
 
 # Key policy rate history
