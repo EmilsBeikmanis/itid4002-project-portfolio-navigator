@@ -4,7 +4,7 @@ import requests
 import streamlit as st
 
 from data import norges_bank_client as norges_bank
-from data.project_data_reader import read_portfolio
+from data.project_data_reader import TEMPLATE_CSV, read_portfolio, read_uploaded_project
 from services import project_service as calc
 
 STATUS_ICONS = {"Green": "🟢 Green", "Yellow": "🟡 Yellow", "Red": "🔴 Red"}
@@ -38,6 +38,17 @@ rate_change = st.sidebar.slider(
     "Change in policy rate (percentage points)", min_value=-3.0, max_value=5.0, value=0.0, step=0.25,
     help="Simulate that Norges Bank raises or lowers the rate.")
 
+# Sidebar: upload your own project (US 6)
+st.sidebar.header("Add your own project")
+st.sidebar.download_button("Download CSV template", TEMPLATE_CSV,
+                           file_name="project_template.csv", mime="text/csv")
+uploaded_file = st.sidebar.file_uploader("Project CSV file", type="csv",
+                                         help="Columns: month, cost, budget, benefit, progress")
+uploaded_name = st.sidebar.text_input("Project name", value="My project")
+uploaded_budget = st.sidebar.number_input("Total budget, BAC (NOK)", value=None, step=100000.0)
+uploaded_benefit = st.sidebar.number_input("Expected yearly benefit (NOK)", value=None, step=50000.0)
+uploaded_years = st.sidebar.number_input("Benefit years", value=None, step=1)
+
 # Key policy rate and required return (US 4)
 date, policy_rate, from_api = load_policy_rate()
 if not from_api:
@@ -54,6 +65,13 @@ col3.metric("Required return in scenario", f"{scenario_return:.2f} %",
 
 # Read the portfolio. Projects with missing data are marked "Incomplete" (US 1 and US 5)
 portfolio = read_portfolio()
+if uploaded_file is not None:
+    if None in (uploaded_budget, uploaded_benefit, uploaded_years):
+        st.sidebar.info("Enter the total budget, expected yearly benefit and benefit years "
+                        "to evaluate your project.")
+    else:
+        portfolio.append(read_uploaded_project(uploaded_file.getvalue(), uploaded_name, uploaded_budget,
+                                               uploaded_benefit, int(uploaded_years)))
 projects = calc.sort_by_status([project for project in portfolio if not project.problem])
 incomplete = [project for project in portfolio if project.problem]
 
