@@ -67,6 +67,11 @@ python -m data.norges_bank_client       # fetches the policy rate
 python -m data.project_data_reader      # reads the project files
 python -m services.project_service      # prints all calculations
 ```
+## Test
+```bash
+pytest
+```
+The tests check the calculations against the examples in the user stories, and that invalid files are flagged instead of crashing the program.
 
 ## Project structure
 ```
