@@ -6,7 +6,7 @@ Developed as part of the course ITID4002 by Emils, Adrian and Tobias.
 
 **Try the app:** https://itid4002-portfolio-navigator.streamlit.app
 
-**How to run and use it:** see the [user guide](docs/user_guide.md). It explains how to open the app online, how to install and run it on your own computer, and how to upload your own project.
+**How to run and use it:** see the [user guide](documentation/user_guide.md). It explains how to open the app online, how to install and run it on your own computer, and how to upload your own project.
 
 ## Status
 Working prototype, deployed on Streamlit Community Cloud. All data is synthetic.
@@ -74,15 +74,15 @@ The key policy rate is fetched from [Norges Bank's open API](https://data.norges
 ## Upload your own project
 Any project can be evaluated, not only the examples. The user uploads a CSV file with the monthly status reports in the format above, and types in the total budget, expected yearly benefit and benefit years in the app. These values are not in the file, because they describe the whole project and not a single month.
 
-A file that cannot be used is marked "Incomplete" with an explanation instead of crashing the program. Uploaded files are not stored. Step by step instructions and a list of the error messages are in the [user guide](docs/user_guide.md#add-your-own-project).
+A file that cannot be used is marked "Incomplete" with an explanation instead of crashing the program. Uploaded files are not stored. Step by step instructions and a list of the error messages are in the [user guide](documentation/user_guide.md#add-your-own-project).
 
 ## Testing
-The project has automated tests written with pytest. They check the calculations against the examples in the user stories, and that invalid files are flagged instead of crashing the program. How to run them is described in the [user guide](docs/user_guide.md#run-the-tests).
+The project has automated tests written with pytest. They check the calculations against the examples in the user stories, and that invalid files are flagged instead of crashing the program. How to run them is described in the [user guide](documentation/user_guide.md#run-the-tests).
 
 ## Project structure
 ```
 app.py                        Web page in Streamlit, shows everything
-docs/
+documentation/
   user_guide.md               How to run and use the app
 data/
   norges_bank_client.py       Fetches the policy rate from Norges Bank, with a fallback rate
