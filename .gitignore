@@ -224,3 +224,6 @@ __marimo__/
 
 # PyCharm settings (different for each team member)
 .idea/
+
+# Hidden files created by macOS
+.DS_Store
