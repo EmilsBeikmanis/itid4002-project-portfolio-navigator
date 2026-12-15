@@ -34,19 +34,61 @@ Working prototype.
 **Recommendation:** *Continue* if the present value of the remaining benefits is at least equal to ETC, otherwise *Stop*.
 
 ## Data
-The example portfolio is a fictional Norwegian wholesale company with three IT projects:
+All project data is synthetic. No real company data is used.
 
-| Project | Status | Recommendation |
+### Example portfolio
+The app comes with three example projects from a fictional Norwegian wholesale company. They are made so that every status and both recommendations appear at least once.
+
+| Project | File | What the data shows | Status | Recommendation |
+|---|---|---|---|---|
+| ERP migration to the cloud | `erp_cloud_migration.csv` | Slightly under budget and ahead of schedule. Benefits start in May. | Green | Continue |
+| Customer self-service portal | `customer_portal.csv` | Over budget (CPI 0.89) but close to schedule. | Yellow | Continue, but Stop if the policy rate rises by 2 percentage points |
+| In-house CRM system | `inhouse_crm.csv` | Costs keep rising and only 45 % of the work is done (CPI 0.41, SPI 0.58). | Red | Stop |
+
+`data/projects.csv` connects each project to its file and holds the numbers for the whole project:
+
+| Column | Meaning |
+|---|---|
+| `name` | Name of the project |
+| `file` | The CSV file with the monthly status reports |
+| `total_budget` | Total budget for the project, BAC (NOK) |
+| `yearly_benefit` | Money the project is expected to save or earn per year (NOK) |
+| `benefit_years` | Number of years the benefit lasts |
+
+### Monthly status reports
+Each project file has one row per month:
+
+| Column | Meaning | Example |
 |---|---|---|
-| ERP migration to the cloud | Green | Continue |
-| Customer self-service portal | Yellow | Continue, but Stop if the policy rate rises by 2 percentage points |
-| In-house CRM system | Red | Stop |
+| `month` | Year and month | `2026-01` |
+| `cost` | Actual cost this month (NOK) | `80000` |
+| `budget` | Planned cost this month (NOK) | `75000` |
+| `benefit` | Money saved or earned this month (NOK) | `0` |
+| `progress` | Share of the total work that is finished, in percent. This is the total so far, not the progress in that month | `10` |
 
-- `data/projects.csv` lists the projects with total budget (BAC), expected yearly benefit and benefit years.
-- One CSV file per project with one row per month: `month, cost, budget, benefit, progress`. Progress is the percentage of the work that is finished.
-- The key policy rate is fetched from [Norges Bank's open API](https://data.norges-bank.no). No API key is needed. If the API is unavailable, a stored fallback rate is used and the user is told.
+### Key policy rate
+The key policy rate is fetched from [Norges Bank's open API](https://data.norges-bank.no). No API key is needed. If the API is unavailable, a stored fallback rate is used and the user is told.
 
-All project data is made up. No real company data is used.
+## Upload your own project
+Any project can be evaluated, not only the examples.
+
+1. Click **Download CSV template** in the sidebar to see how the file must look.
+2. Fill in one row per month with the columns described above. A file saved as CSV from Excel also works, with comma or semicolon.
+3. Drag the file into **Project CSV file**.
+4. Enter the project name, total budget (BAC), expected yearly benefit and benefit years. These are entered in the app and not in the file, because they describe the whole project and not a single month.
+5. The project is added to the overview and to project details, together with the example projects.
+
+Example of a valid file:
+
+```
+month,cost,budget,benefit,progress
+2026-01,80000,75000,0,10
+2026-02,85000,75000,0,18
+2026-03,78000,75000,5000,27
+```
+
+If the file or the values are not valid, the project is listed as "Incomplete" with an explanation. Examples are a missing column, text where a number should be, an empty file, or a total budget of 0. Uploaded files are not stored and are gone when the page is closed.
+
 
 ## Setup
 Requires Python 3.10 or newer.
@@ -94,6 +136,8 @@ model/
 services/
   project_service.py          CPI, SPI, status, EAC, ETC and the continue or stop recommendation
 requirements.txt              Python packages the project needs
+tests/                        Automated tests for the calculations and file reading
+pytest.ini                    Tells pytest where the tests are
 ```
 
 The code is split into layers: `data` gets the data, `model` describes it, `services` does the calculations and `app.py` shows the result.
