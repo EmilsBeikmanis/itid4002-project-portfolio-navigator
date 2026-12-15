@@ -4,6 +4,8 @@ Project Portfolio Navigator helps a company decide which of its projects to cont
 
 Developed as part of the course ITID4002 by Emils, Adrian and Tobias.
 
+**Try the app:** https://itid4002-portfolio-navigator.streamlit.app
+
 ## Status
 Working prototype.
 
@@ -56,6 +58,10 @@ pip install -r requirements.txt
 ```
 
 ## Run
+The app is online at https://itid4002-portfolio-navigator.streamlit.app. It updates automatically when changes are merged into `main`. If it has gone to sleep, click "Yes, get this app back up!" and wait about 30 seconds.
+
+To run it on your own computer:
+
 ```bash
 streamlit run app.py
 ```
@@ -67,6 +73,7 @@ python -m data.norges_bank_client       # fetches the policy rate
 python -m data.project_data_reader      # reads the project files
 python -m services.project_service      # prints all calculations
 ```
+
 ## Test
 ```bash
 pytest
