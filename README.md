@@ -1,3 +1,5 @@
+<p align="center"><img src="assets/logo.png" width="160" alt="Project Portfolio Navigator logo"></p>
+
 # ITID4002 – Project Portfolio Navigator
 
 Project Portfolio Navigator helps a company decide which of its projects to continue and which to stop. It combines each project's status reports with the key policy rate from Norges Bank, and gives every project a traffic light status and a recommendation.
@@ -84,6 +86,8 @@ The project has automated tests written with pytest. They check the calculations
 ## Project structure
 ```
 app.py                        Web page in Streamlit, shows everything
+assets/
+  logo.png                    The logo, used in the app and in this README
 documentation/
   use_case.md                 How the user stories work together
   user_guide.md               How to run and use the app
