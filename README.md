@@ -6,8 +6,10 @@ Developed as part of the course ITID4002 by Emils, Adrian and Tobias.
 
 **Try the app:** https://itid4002-portfolio-navigator.streamlit.app
 
+**How to run and use it:** see the [user guide](docs/user_guide.md). It explains how to open the app online, how to install and run it on your own computer, and how to upload your own project.
+
 ## Status
-Working prototype.
+Working prototype, deployed on Streamlit Community Cloud. All data is synthetic.
 
 ## Features
 - **Portfolio overview:** every project gets a green, yellow or red status based on CPI and SPI. Red projects are shown first.
@@ -70,61 +72,18 @@ Each project file has one row per month:
 The key policy rate is fetched from [Norges Bank's open API](https://data.norges-bank.no). No API key is needed. If the API is unavailable, a stored fallback rate is used and the user is told.
 
 ## Upload your own project
-Any project can be evaluated, not only the examples.
+Any project can be evaluated, not only the examples. The user uploads a CSV file with the monthly status reports in the format above, and types in the total budget, expected yearly benefit and benefit years in the app. These values are not in the file, because they describe the whole project and not a single month.
 
-1. Click **Download CSV template** in the sidebar to see how the file must look.
-2. Fill in one row per month with the columns described above. A file saved as CSV from Excel also works, with comma or semicolon.
-3. Drag the file into **Project CSV file**.
-4. Enter the project name, total budget (BAC), expected yearly benefit and benefit years. These are entered in the app and not in the file, because they describe the whole project and not a single month.
-5. The project is added to the overview and to project details, together with the example projects.
+A file that cannot be used is marked "Incomplete" with an explanation instead of crashing the program. Uploaded files are not stored. Step by step instructions and a list of the error messages are in the [user guide](docs/user_guide.md#add-your-own-project).
 
-Example of a valid file:
-
-```
-month,cost,budget,benefit,progress
-2026-01,80000,75000,0,10
-2026-02,85000,75000,0,18
-2026-03,78000,75000,5000,27
-```
-
-If the file or the values are not valid, the project is listed as "Incomplete" with an explanation. Examples are a missing column, text where a number should be, an empty file, or a total budget of 0. Uploaded files are not stored and are gone when the page is closed.
-
-
-## Setup
-Requires Python 3.10 or newer.
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-```
-
-## Run
-The app is online at https://itid4002-portfolio-navigator.streamlit.app. It updates automatically when changes are merged into `main`. If it has gone to sleep, click "Yes, get this app back up!" and wait about 30 seconds.
-
-To run it on your own computer:
-
-```bash
-streamlit run app.py
-```
-
-Each module can also be run on its own to test it:
-
-```bash
-python -m data.norges_bank_client       # fetches the policy rate
-python -m data.project_data_reader      # reads the project files
-python -m services.project_service      # prints all calculations
-```
-
-## Test
-```bash
-pytest
-```
-The tests check the calculations against the examples in the user stories, and that invalid files are flagged instead of crashing the program.
+## Testing
+The project has automated tests written with pytest. They check the calculations against the examples in the user stories, and that invalid files are flagged instead of crashing the program. How to run them is described in the [user guide](docs/user_guide.md#run-the-tests).
 
 ## Project structure
 ```
 app.py                        Web page in Streamlit, shows everything
+docs/
+  user_guide.md               How to run and use the app
 data/
   norges_bank_client.py       Fetches the policy rate from Norges Bank, with a fallback rate
   project_data_reader.py      Reads and checks the CSV files, also uploaded ones
