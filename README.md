@@ -8,6 +8,8 @@ Developed as part of the course ITID4002 by Emils, Adrian and Tobias.
 
 **How to run and use it:** see the [user guide](documentation/user_guide.md). It explains how to open the app online, how to install and run it on your own computer, and how to upload your own project.
 
+**User stories and use case:** see [user stories](documentation/user_stories.md) and [use case](documentation/use_case.md).
+
 ## Status
 Working prototype, deployed on Streamlit Community Cloud. All data is synthetic.
 
@@ -83,7 +85,9 @@ The project has automated tests written with pytest. They check the calculations
 ```
 app.py                        Web page in Streamlit, shows everything
 documentation/
+  use_case.md                 How the user stories work together
   user_guide.md               How to run and use the app
+  user_stories.md             User stories with acceptance criteria
 data/
   norges_bank_client.py       Fetches the policy rate from Norges Bank, with a fallback rate
   project_data_reader.py      Reads and checks the CSV files, also uploaded ones
