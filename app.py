@@ -9,7 +9,8 @@ from services import project_service as calc
 
 STATUS_ICONS = {"Green": "🟢 Green", "Yellow": "🟡 Yellow", "Red": "🔴 Red"}
 
-st.set_page_config(page_title="Project Portfolio Navigator", layout="wide")
+st.set_page_config(page_title="Project Portfolio Navigator", page_icon="assets/logo.png", layout="wide")
+st.logo("assets/logo.png", size="large")
 st.title("ITID4002 – Project Portfolio Navigator")
 st.caption("Example portfolio: three IT projects in a fictional Norwegian wholesale company. All data is synthetic.")
 
